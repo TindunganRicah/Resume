@@ -1,0 +1,490 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #e8e6e3;
+    background: linear-gradient(135deg, #0c0e2e 0%, #1a1f3a 50%, #2d1b69 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Night Sky Background with Stars */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 30px, #eee, transparent),
+        radial-gradient(1px 1px at 200px 70px, #fff, transparent),
+        radial-gradient(2px 2px at 240px 40px, #eee, transparent),
+        radial-gradient(1px 1px at 280px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 320px 30px, #eee, transparent),
+        radial-gradient(1px 1px at 360px 70px, #fff, transparent);
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    z-index: -1;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.8; }
+}
+
+.resume-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(18, 21, 56, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 50px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Header with Background Image */
+.header {
+    background-image: url('images/Resume-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.header-overlay {
+    background: rgba(12, 14, 46, 0.7);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.copperplate-name {
+    font-family: 'Copperplate Gothic Light', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(104, 117, 245, 0.8);
+}
+
+.personal-info h2 {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #a8b2d1;
+    margin-bottom: 1rem;
+}
+
+.personal-info p {
+    font-size: 1.1rem;
+    color: #8892b0;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* Contact Section - Horizontal Layout */
+.contact-section {
+    background: linear-gradient(135deg, rgba(41, 47, 102, 0.9) 0%, rgba(30, 35, 85, 0.9) 100%);
+    padding: 2rem;
+    border-bottom: 1px solid rgba(104, 117, 245, 0.3);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: #e8e6e3;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: #6875f5;
+    margin-top: 0.25rem;
+    min-width: 30px;
+    text-shadow: 0 0 10px rgba(104, 117, 245, 0.5);
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.contact-label {
+    font-size: 0.9rem;
+    color: #a8b2d1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.contact-value {
+    font-size: 1rem;
+    color: #e8e6e3;
+    font-weight: 400;
+}
+
+/* Main Content - Horizontal 3-column Layout */
+.main-content-horizontal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.content-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.section {
+    background: rgba(30, 35, 85, 0.6);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    border: 1px solid rgba(104, 117, 245, 0.2);
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    border-color: rgba(104, 117, 245, 0.4);
+}
+
+.section h3 {
+    color: #6875f5;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(104, 117, 245, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-shadow: 0 0 10px rgba(104, 117, 245, 0.3);
+}
+
+.section h3 i {
+    color: #6875f5;
+}
+
+/* Education */
+.education-item h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #e8e6e3;
+    margin-bottom: 0.5rem;
+}
+
+.institution {
+    font-weight: 500;
+    color: #6875f5;
+    margin-bottom: 0.5rem;
+}
+
+.date {
+    color: #a8b2d1;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.details {
+    color: #8892b0;
+    font-style: italic;
+}
+
+/* Skills */
+.skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.tech-skill {
+    background: linear-gradient(135deg, #6875f5 0%, #5850ec 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(104, 117, 245, 0.3);
+}
+
+.art-skill {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.skill-tag:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(104, 117, 245, 0.4);
+}
+
+.skill-tag:hover::after {
+    content: 'Click to view project';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(104, 117, 245, 0.9);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 10;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Projects Section */
+.project-item {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(41, 47, 102, 0.4);
+    border-radius: 10px;
+    border-left: 4px solid #ef4444;
+}
+
+.project-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #e8e6e3;
+}
+
+.project-item p {
+    font-size: 0.9rem;
+    color: #a8b2d1;
+    margin-bottom: 0.5rem;
+}
+
+/* Skill Images Gallery under Projects */
+.skill-images-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(104, 117, 245, 0.3);
+}
+
+.skill-image-item {
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.skill-image {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid rgba(104, 117, 245, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.skill-image:hover {
+    transform: scale(1.05);
+    border-color: #6875f5;
+    box-shadow: 0 8px 25px rgba(104, 117, 245, 0.4);
+}
+
+.skill-image-label {
+    display: block;
+    margin-top: 0.5rem;
+    color: #a8b2d1;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Objective */
+.objective {
+    background: rgba(41, 47, 102, 0.4);
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid #10b981;
+}
+
+.objective p {
+    font-style: italic;
+    color: #a8b2d1;
+    line-height: 1.6;
+}
+
+/* Achievements */
+.achievement-item {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(41, 47, 102, 0.4);
+    border-radius: 8px;
+    border-left: 4px solid #f59e0b;
+}
+
+.achievement-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #e8e6e3;
+}
+
+.achievement-item p {
+    font-size: 0.9rem;
+    color: #a8b2d1;
+}
+
+/* Image Modal */
+.image-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(12, 14, 46, 0.95);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 15px;
+    box-shadow: 0 0 50px rgba(104, 117, 245, 0.5);
+    border: 2px solid #6875f5;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    text-shadow: 0 0 10px rgba(104, 117, 245, 0.8);
+    transition: color 0.3s ease;
+    z-index: 1001;
+}
+
+.close-modal:hover {
+    color: #6875f5;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+    .copperplate-name {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .main-content-horizontal {
+        grid-template-columns: 1fr;
+        padding: 2rem 1rem;
+        gap: 1.5rem;
+    }
+    
+    .header {
+        min-height: 300px;
+    }
+    
+    .personal-info h2 {
+        font-size: 1.2rem;
+    }
+    
+    .personal-info p {
+        font-size: 1rem;
+    }
+    
+    .contact-section {
+        padding: 1.5rem 1rem;
+    }
+    
+    .skill-images-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .skill-tag:hover::after {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .copperplate-name {
+        font-size: 2rem;
+    }
+    
+    .section {
+        padding: 1rem;
+    }
+    
+    .skill-tag {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .skill-image {
+        height: 100px;
+    }
+    
+    .close-modal {
+        font-size: 2rem;
+        top: 10px;
+        right: 15px;
+    }
+}
